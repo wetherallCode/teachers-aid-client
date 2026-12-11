@@ -54,7 +54,7 @@ export const readingGuideQuestions: ReadingGuideQuestionObjectType[] = [
   },
   {
     questionType: 'WHY_PROBLEM',
-    question: 'What caused this problem to happen?',
+    question: 'Why was that a problem for the person or group in the reading?',
     directions: `This may go back before the assigned sections, so don't be scared to flip back a page or two`,
   },
   {
