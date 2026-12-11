@@ -29,7 +29,10 @@ export const ReadingGuideToSelectNameContainer = styled.div`
 
 export const ReadingGuideToReviewContainer = styled.div`
   border: 1px solid var(--blue);
-  height: 100%;
+  box-sizing: border-box;
+  height: 80vh;
+  min-height: 0;
+  overflow: hidden;
 `
 
 export const CheckEssaysContainer = styled.div`
@@ -98,9 +101,10 @@ export const CheckEssayDraftName = styled.div`
 
 export const IndividualReadingGuideContainer = styled.div`
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr) 4.5rem;
   height: 100%;
   min-height: 0;
+  overflow: hidden;
 `
 
 export const ReadingGuideReviewHeader = styled.div`
@@ -118,7 +122,9 @@ export const ReadingGuideReviewEffort = styled.div`
 `
 
 export const ReadingGuideQuestions = styled.div`
-  overflow: auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding: 1rem;
 `
 
@@ -149,16 +155,28 @@ export const ReadingGuideAnswerText = styled.div`
 export const ReadingGuideReviewActions = styled.div`
   display: grid;
   grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   justify-content: center;
+  align-items: center;
   gap: 0.5rem;
   padding: 0.75rem;
   border-top: 1px solid var(--blue);
+  box-sizing: border-box;
+  min-height: 4.5rem;
 
   button {
-    background: var(--grey);
-    color: var(--blue);
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.5rem;
+    background: var(--blue);
+    color: var(--white);
     border: 1px solid var(--blue);
     border-radius: 5px;
-    padding: 0.5rem 1rem;
+    padding: 0.35rem;
+    font-size: clamp(0.65rem, 0.9vw, 0.9rem);
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 `
