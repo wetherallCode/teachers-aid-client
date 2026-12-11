@@ -1943,6 +1943,7 @@ export interface findEssaysByTopic_findEssaysByTopic_essays_hasOwner {
 
 export interface findEssaysByTopic_findEssaysByTopic_essays_finalDraft_submittedFinalDraft {
   __typename: "SubmittedFinalDraft";
+  draftNumber: number;
   gradingDraft: any;
 }
 
