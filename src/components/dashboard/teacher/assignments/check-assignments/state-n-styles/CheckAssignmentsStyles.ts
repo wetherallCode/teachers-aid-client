@@ -95,3 +95,70 @@ export const CheckEssayDraftName = styled.div`
   font-weight: bold;
   margin-bottom: 0.5rem;
 `
+
+export const IndividualReadingGuideContainer = styled.div`
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+`
+
+export const ReadingGuideReviewHeader = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: center;
+  background: var(--blue);
+  color: var(--white);
+  padding: 0.75rem 1rem;
+`
+
+export const ReadingGuideReviewEffort = styled.div`
+  text-align: right;
+`
+
+export const ReadingGuideQuestions = styled.div`
+  overflow: auto;
+  padding: 1rem;
+`
+
+export const ReadingGuideQuestionAnswerCard = styled.div<{ alternating: boolean }>`
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) minmax(240px, 3fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1rem;
+  border-bottom: 1px solid var(--grey);
+  background: ${({ alternating }) =>
+    alternating ? 'var(--grey)' : 'var(--white)'};
+`
+
+export const ReadingGuideQuestionText = styled.div`
+  color: var(--blue);
+  font-weight: bold;
+  line-height: 1.35;
+`
+
+export const ReadingGuideAnswerText = styled.div`
+  white-space: pre-wrap;
+  line-height: 1.45;
+  border-left: 3px solid var(--blue);
+  padding-left: 1rem;
+`
+
+export const ReadingGuideReviewActions = styled.div`
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--blue);
+
+  button {
+    background: var(--grey);
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+  }
+`
