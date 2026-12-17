@@ -12,7 +12,7 @@ import {
   underscoreEliminator,
 } from '../../../../../../utils'
 import { REVIEW_READING_GUIDE_MUTATION } from '../../../teachers-aid/main-screen/readingGuideViewer/IndividualReadingGuideReviewDisplay'
-import { readingGuideQuestions as readingGuideQuestionDefinitions } from '../../../../../../components/dashboard/student/assignments/readingGuides/state-and-styles/RadingGuideQuestionState'
+import { readingGuideQuestions as readingGuideQuestionDefinitions } from '../../../../../../components/dashboard/student/assignments/readingGuides/state-and-styles/ReadingGuideQuestionState'
 import {
   IndividualReadingGuideContainer,
   ReadingGuideAnswerText,
