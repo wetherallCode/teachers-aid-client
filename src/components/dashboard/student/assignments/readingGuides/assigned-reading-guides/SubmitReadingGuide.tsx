@@ -21,7 +21,7 @@ import { useCalculateGrades } from '../../../../../../hooks/useCalculateGrades'
 import {
   ReadingGuideQuestionState,
   readingGuideQuestions,
-} from '../state-and-styles/RadingGuideQuestionState'
+} from '../state-and-styles/ReadingGuideQuestionState'
 
 export type SubmitReadingGuideProps = {
   readingGuideInfo: findReadingGuideById_findReadingGuideById_readingGuide

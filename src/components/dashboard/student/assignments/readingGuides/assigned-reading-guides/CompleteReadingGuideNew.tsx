@@ -22,7 +22,7 @@ import { GenericQuestionBlank } from './GenericQuestionBlank'
 import {
   ReadingGuideQuestionState,
   readingGuideQuestions,
-} from '../state-and-styles/RadingGuideQuestionState'
+} from '../state-and-styles/ReadingGuideQuestionState'
 
 export type CompleteReadingGuideNewProps = {
   readingGuideInfo: findReadingGuideById_findReadingGuideById_readingGuide

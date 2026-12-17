@@ -13,7 +13,7 @@ import {
   updateReadingGuide,
   updateReadingGuideVariables,
 } from '../../../../../../schemaTypes'
-import { ReadingGuideQuestionState } from '../state-and-styles/RadingGuideQuestionState'
+import { ReadingGuideQuestionState } from '../state-and-styles/ReadingGuideQuestionState'
 
 export type NavButtonsProps = {
   currentIndex: number

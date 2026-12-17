@@ -8,7 +8,7 @@ import { findReadingGuideById_findReadingGuideById_readingGuide_readingGuideFina
 import {
   ReadingGuideQuestionObjectType,
   ReadingGuideQuestionState,
-} from '../state-and-styles/RadingGuideQuestionState'
+} from '../state-and-styles/ReadingGuideQuestionState'
 
 export type GenericQuestionBlankProps = {
   currentIndex: number
