@@ -30,7 +30,7 @@ export const readingGuideQuestions: ReadingGuideQuestionObjectType[] = [
   {
     questionType: 'SUBJECT_OF_SECTION',
     question:
-      'Who is the most important person or group involved in these sections?',
+      'Who is the ONE most important person or group involved in these sections?',
     directions:
       'Use a person, a group, or a thing, but only use ONE that you can answer the rest of the questions with.',
   },
