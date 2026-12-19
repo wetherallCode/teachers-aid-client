@@ -64,9 +64,9 @@ export const StudentDashboardHome = ({ me }: StudentDashboardHomeProps) => {
     me.inCourses[0].name === '4th Period'
   // TODO: Need to build a message system
 
-  // const message: string = ``
+  const message: string = ``
   // const message: string = `The last day for all 1st Marking Period work will be Wednesday, November 18th at 8AM. No exceptions.`
-  const message: string = `I'm not going to be in today. I'm leaving you main ideas to complete *due at the end of class*. After that, you can work on the reading guide and do any makeup work. Also, no quiz today or tomorrow!`
+  // const message: string = `I'm not going to be in today. I'm leaving you main ideas to complete *due at the end of class*. After that, you can work on the reading guide and do any makeup work. Also, no quiz today or tomorrow!`
 
   return (
     <>
