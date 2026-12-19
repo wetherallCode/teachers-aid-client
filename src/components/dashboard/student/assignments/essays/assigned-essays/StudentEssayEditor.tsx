@@ -46,7 +46,13 @@ export const StudentEssayEditor = ({
 }: StudentEssayEditorProps) => {
   const [state, event] = useStudentEssayContextProvider()
   const editor = useMemo(() => withReact(createEditor()), [])
-  const parsedEssay = JSON.parse(essay.workingDraft.draft)
+  let parsedEssay
+  try {
+    parsedEssay = JSON.parse(essay.workingDraft.draft)
+    if (!Array.isArray(parsedEssay)) throw new Error('Invalid draft')
+  } catch {
+    parsedEssay = [{ type: 'paragraph', children: [{ text: '' }] }]
+  }
   const [value, setValue] = useState(parsedEssay)
   const content = JSON.stringify(value)
 
@@ -121,47 +127,6 @@ export const StudentEssayEditor = ({
                 e.preventDefault()
               }}
               placeholder={`Your essay goes here; your first sentence is the restatement.`}
-              onKeyDown={(e) => {
-                // e.preventDefault()
-                // if (e.key === 'Enter') return null
-                event({ type: 'SET_DRAFT', payload: content })
-                // updateWorkingDraft()
-                // if (!e.ctrlKey) {
-                // return
-                // }
-                // switch (e.key) {
-                //   case '`': {
-                //     e.preventDefault()
-                //     const [match] = Editor.nodes(editor, {
-                //       match: (n) => n.type === 'code',
-                //     })
-                //     Transforms.setNodes(
-                //       editor,
-                //       { type: match ? 'paragraph' : 'code' },
-                //       { match: (n) => Editor.isBlock(editor, n) }
-                //     )
-                //     break
-                //   }
-                //   case 'b': {
-                //     e.preventDefault()
-                //     CustomEditor.toggleBoldMark(editor)
-                //     break
-                //   }
-                //   case 's': {
-                //     e.preventDefault()
-                //     CustomEditor.toggleStrikeThrough(editor)
-                //     break
-                //   }
-                //   case 'u': {
-                //     e.preventDefault()
-                //     CustomEditor.toggleUnderline(editor)
-                //     break
-                //   }
-                // case '17': {
-                //   e.preventDefault()
-                // }
-                // }
-              }}
             />
           </Slate>
         </EssaySheet>

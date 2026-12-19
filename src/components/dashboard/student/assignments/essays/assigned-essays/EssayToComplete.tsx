@@ -181,9 +181,15 @@ export const EssayToComplete = ({}: EssayToCompleteProps) => {
       },
       fetchPolicy: 'network-only',
       onCompleted: (data) => {
-        const draftToParse = JSON.parse(
-          data.findEssayById.essay.workingDraft.draft,
-        )
+        let draftToParse
+        try {
+          draftToParse = JSON.parse(
+            data.findEssayById.essay.workingDraft.draft,
+          )
+          if (!Array.isArray(draftToParse)) throw new Error('Invalid draft')
+        } catch {
+          draftToParse = [{ type: 'paragraph', children: [{ text: '' }] }]
+        }
         const stringDraft = JSON.stringify(draftToParse)
         event({
           type: 'SET_DRAFT',
@@ -392,7 +398,18 @@ export const EssayToComplete = ({}: EssayToCompleteProps) => {
 
   if (loading) return <div>Loading </div>
   return (
-    <EssayContainer>
+    <EssayContainer
+      onKeyDown={(event) => {
+        if (
+          event.key === 'Enter' &&
+          (event.target instanceof HTMLInputElement ||
+            event.target instanceof HTMLSelectElement ||
+            event.target instanceof HTMLTextAreaElement)
+        ) {
+          event.preventDefault()
+        }
+      }}
+    >
       <AssignmentDetailsContainer>
         <AssignmentDetailsPartContainers>
           <AssignmentDetailsReadingInfo>

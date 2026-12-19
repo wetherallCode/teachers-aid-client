@@ -24,7 +24,13 @@ export type RedoEssayEditorProps = {
 export const RedoEssayEditor = ({ essay }: RedoEssayEditorProps) => {
   const [state, event] = useCompletedEssayContextProvider()
   const editor = useMemo(() => withReact(createEditor()), [])
-  const parsedEssay = JSON.parse(state.context.draftToUpdate)
+  let parsedEssay
+  try {
+    parsedEssay = JSON.parse(state.context.draftToUpdate)
+    if (!Array.isArray(parsedEssay)) throw new Error('Invalid draft')
+  } catch {
+    parsedEssay = [{ type: 'paragraph', children: [{ text: '' }] }]
+  }
   const [value, setValue] = useState(parsedEssay)
   const content = JSON.stringify(value)
 

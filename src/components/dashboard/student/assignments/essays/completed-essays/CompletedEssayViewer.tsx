@@ -35,7 +35,13 @@ export type submittedFinalDraftType = {
 export const CompletedEssayViewer = ({ draft }: CompletedEssayViewerProps) => {
   const editor = useMemo(() => withReact(createEditor()), [])
 
-  const parsedEssay = JSON.parse(draft)
+  let parsedEssay
+  try {
+    parsedEssay = JSON.parse(draft)
+    if (!Array.isArray(parsedEssay)) throw new Error('Invalid draft')
+  } catch {
+    parsedEssay = [{ type: 'paragraph', children: [{ text: '' }] }]
+  }
 
   const [value, setValue] = useState(parsedEssay)
 
