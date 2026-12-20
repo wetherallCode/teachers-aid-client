@@ -24,6 +24,8 @@ export const EssayToGradeContainer = styled.div`
   border: 1px solid var(--blue);
   font-size: 1.1vw;
   padding: 4%;
+  min-height: 0;
+  overflow-y: auto;
 `
 export const PreviousEssayContainer = styled.div`
   grid-row: 2/-2;
