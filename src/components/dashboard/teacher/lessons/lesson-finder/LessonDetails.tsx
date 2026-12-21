@@ -15,8 +15,17 @@ import {
 
 export type LessonDetailsProps = {}
 
+type ClipboardItemLike = {
+  readonly types: readonly string[]
+  getType: (type: string) => Promise<Blob>
+}
+
+type ClipboardItemConstructor = new (
+  items: Record<string, Blob>,
+) => ClipboardItemLike
+
 type ClipboardWithWrite = Clipboard & {
-  write: (items: ClipboardItem[]) => Promise<void>
+  write: (items: ClipboardItemLike[]) => Promise<void>
 }
 
 export const LessonDetails = ({}: LessonDetailsProps) => {
@@ -150,8 +159,15 @@ export const LessonDetails = ({}: LessonDetailsProps) => {
   const copyLessonInfo = async () => {
     try {
       const clipboard = navigator.clipboard as ClipboardWithWrite
+      const ClipboardItemClass = (
+        window as Window & { ClipboardItem?: ClipboardItemConstructor }
+      ).ClipboardItem
+      if (!clipboard.write || !ClipboardItemClass) {
+        throw new Error('Rich clipboard writing is not supported')
+      }
+
       await clipboard.write([
-        new ClipboardItem({
+        new ClipboardItemClass({
           'text/html': new Blob([lessonCopyHtml], { type: 'text/html' }),
           'text/plain': new Blob([lessonCopyText], { type: 'text/plain' }),
         }),
