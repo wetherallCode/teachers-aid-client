@@ -12,7 +12,6 @@ import {
   me_me_Teacher,
 } from '../../../../../../../schemaTypes'
 import { FIND_ARTICLE_REVIEWS_BY_COURSE_QUERY } from '../../../../assignments/article-reviews/review-articleReviews/ReviewDisplay'
-import { useAssignmentManagerContextProvider } from '../../state-styles/AssignmentManagerContext'
 import { ArticleReviewRows } from './ArticleReviewRows'
 
 export type ArticleReviewsProps = {}
@@ -30,7 +29,6 @@ export const ArticleReviews: FC<ArticleReviewsProps> = () => {
   const [courseName] = me.teachesCourses.filter(
     (courseToFind) => courseToFind._id === course,
   )
-  const [assignmentList, setAssignmentList] = useState<any[]>([])
   const [createCSVToggle, setCreateCSVToggle] = useState(false)
   const headers = [
     { label: 'NAME', key: 'NAME' },
@@ -41,7 +39,6 @@ export const ArticleReviews: FC<ArticleReviewsProps> = () => {
     { label: 'INCOMPLETE', key: 'INCOMPLETE' },
     { label: 'MISSING', key: 'MISSING' },
   ]
-  const [state, event] = useAssignmentManagerContextProvider()
   const { loading, data } = useQuery<
     findArticleReviewsByCourse,
     findArticleReviewsByCourseVariables
@@ -63,9 +60,21 @@ export const ArticleReviews: FC<ArticleReviewsProps> = () => {
       [],
     )
 
-  const articleReviews = data?.findArticleReviewsByCourse.articleReviews.filter(
-    (review) => review.assignedDate === dateFilter,
-  )!
+  const articleReviews =
+    data?.findArticleReviewsByCourse.articleReviews.filter(
+      (review) => review.assignedDate === dateFilter,
+    ) ?? []
+  const assignmentList = articleReviews
+    .filter((review) => review.hasOwner.schoolId !== null)
+    .map((review) => ({
+      NAME: `${review.hasOwner.lastName}, ${review.hasOwner.firstName}`,
+      STUDENTID: review.hasOwner.schoolId,
+      GRADE: review.score.earnedPoints,
+      ABSENT: '',
+      EXEMPT: '',
+      INCOMPLETE: '',
+      MISSING: review.score.earnedPoints < 5 ? 'Y' : '',
+    }))
 
   if (loading) return <div>Loading </div>
 
@@ -127,7 +136,6 @@ export const ArticleReviews: FC<ArticleReviewsProps> = () => {
           target="_blank"
           onClick={() => {
             setCreateCSVToggle(false)
-            setAssignmentList([])
           }}
         >
           Download
@@ -138,8 +146,6 @@ export const ArticleReviews: FC<ArticleReviewsProps> = () => {
           <ArticleReviewRows
             key={review._id}
             articleReview={review}
-            setAssignmentList={setAssignmentList}
-            createCSVToggle={createCSVToggle}
           />
         ))}
     </>

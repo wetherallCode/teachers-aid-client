@@ -1,5 +1,5 @@
 import { gql, useQuery } from '@apollo/client'
-import React, { Dispatch, SetStateAction, useEffect, useState } from 'react'
+import React, { Dispatch, SetStateAction } from 'react'
 import {
   findAssignmentByStudentIdForSecondary,
   findAssignmentByStudentIdForSecondaryVariables,
@@ -8,15 +8,12 @@ import {
   MarkingPeriodEnum,
 } from '../../../../../../../schemaTypes'
 import { SecondaryGradeRowInfo } from './SecondaryGradeRowInfo'
-import { AssignmentTypeProps } from './SecondaryGrades'
+import { AssignmentRoster } from './SecondaryGrades'
 
 export type SecondaryGradeRowsProps = {
   student: findStudentsByCourseForSecondaryGradeFinder_findStudentsByCourse_students
   markingPeriodSelect: MarkingPeriodEnum | ''
-  setAssignmentList: Dispatch<SetStateAction<AssignmentTypeProps[]>>
-  assignmentList: AssignmentTypeProps[]
-  createCSVToggle: boolean
-  classSize: number
+  setAssignmentList: Dispatch<SetStateAction<AssignmentRoster>>
 }
 
 export const FIND_ASSIGNMENTS_FOR_SECONDARY_QUERY = gql`
@@ -46,9 +43,6 @@ export const SecondaryGradeRows = ({
   student,
   markingPeriodSelect,
   setAssignmentList,
-  assignmentList,
-  createCSVToggle,
-  classSize,
 }: SecondaryGradeRowsProps) => {
   const { loading, data } = useQuery<
     findAssignmentByStudentIdForSecondary,
@@ -92,11 +86,9 @@ export const SecondaryGradeRows = ({
   return (
     <SecondaryGradeRowInfo
       student={student}
-      classSize={classSize}
       secondaryGradeScore={secondaryGradeScore}
+      markingPeriodSelect={markingPeriodSelect}
       setAssignmentList={setAssignmentList}
-      createCSVToggle={createCSVToggle}
-      assignmentList={assignmentList}
     />
   )
 }

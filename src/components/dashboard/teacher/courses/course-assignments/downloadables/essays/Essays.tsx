@@ -1,5 +1,5 @@
 import { gql, useQuery } from '@apollo/client'
-import React, { FC, useState } from 'react'
+import React, { useState } from 'react'
 import { CSVLink } from 'react-csv'
 import { useParams } from 'react-router'
 import { useUserContextProvider } from '../../../../../../../contexts/UserContext'
@@ -17,8 +17,6 @@ import { FIND_LESSONS_BY_UNIT_QUERY } from '../../../../assignments/create-assig
 import { FIND_UNITS_QUERY } from '../../../../lessons/lesson-planner/UnitAssigner'
 import { useAssignmentManagerContextProvider } from '../../state-styles/AssignmentManagerContext'
 import { EssayRows } from './EssayRows'
-
-export type EssaysProps = {}
 
 export const FIND_ESSAYS_BY_LESSON_ID_QUERY = gql`
   query findEssaysByAssociatedLessonId(
@@ -77,14 +75,13 @@ export const FIND_ESSAYS_BY_COURSE_ID_AND_TITLE_QUERY = gql`
   }
 `
 
-export const Essays = ({}: EssaysProps) => {
+export const Essays = () => {
   const { course } = useParams()
   const me: me_me_Teacher = useUserContextProvider()
   const [courseName] = me.teachesCourses.filter(
     (courseToFind) => courseToFind._id === course,
   )
   const [essayName, setEssayName] = useState<string>('')
-  const [assignmentList, setAssignmentList] = useState<any[]>([])
   const [createCSVToggle, setCreateCSVToggle] = useState(false)
   const headers = [
     { label: 'NAME', key: 'NAME' },
@@ -128,7 +125,7 @@ export const Essays = ({}: EssaysProps) => {
     (essay) => essay.readings.readingSections,
   )
 
-  const { data: essayNameData } = useQuery<
+  const { loading: essayNameLoading, data: essayNameData } = useQuery<
     findEssaysByCourseIdAndTitle,
     findEssaysByCourseIdAndTitleVariables
   >(FIND_ESSAYS_BY_COURSE_ID_AND_TITLE_QUERY, {
@@ -141,6 +138,21 @@ export const Essays = ({}: EssaysProps) => {
   })
   console.log(course!, essayName)
   if (loading) return <div>Loading </div>
+
+  const selectedEssays = essayNameLoading
+    ? []
+    : essayNameData?.findEssaysByCourseIdAndTitle.essays ?? []
+  const assignmentList = selectedEssays
+    .filter((essay) => essay.hasOwner.schoolId !== null)
+    .map((essay) => ({
+      NAME: `${essay.hasOwner.lastName}, ${essay.hasOwner.firstName}`,
+      STUDENTID: essay.hasOwner.schoolId,
+      GRADE: essay.score.earnedPoints,
+      ABSENT: '',
+      EXEMPT: essay.exempt ? 'Y' : '',
+      INCOMPLETE: '',
+      MISSING: !essay.finalDraft?.returned ? 'Y' : '',
+    }))
 
   return (
     <>
@@ -232,8 +244,6 @@ export const Essays = ({}: EssaysProps) => {
                   <EssayRows
                     key={essay._id}
                     essay={essay}
-                    setAssignmentList={setAssignmentList}
-                    createCSVToggle={createCSVToggle}
                   />
                 ),
               )}

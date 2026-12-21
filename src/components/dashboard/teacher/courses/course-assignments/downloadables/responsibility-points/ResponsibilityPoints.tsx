@@ -38,7 +38,7 @@ export const FIND_RESPONSIBILITY_POINTS_BY_COURSE_QUERY = gql`
 export const ResponsibilityPoints: FC<ResponsibilityPointsProps> = () => {
   const { course } = useParams()
   const { markingPeriodEnum } = useEnumContextProvider()
-  const [markingPeriod] = useMarkingPeriodContextProvider()
+  const [currentMarkingPeriod] = useMarkingPeriodContextProvider()
   const me: me_me_Teacher = useUserContextProvider()
 
   const [courseName] = me.teachesCourses.filter(
@@ -47,8 +47,7 @@ export const ResponsibilityPoints: FC<ResponsibilityPointsProps> = () => {
 
   const [markingPeriodSelect, setMarkingPeriodSelect] = useState<
     MarkingPeriodEnum | ''
-  >('')
-  const [rosterList, setRosterList] = useState<any[]>([])
+  >(currentMarkingPeriod.context.currentMarkingPeriod)
   const [csvToggle, setCsvToggle] = useState(false)
 
   const { loading, data } = useQuery<
@@ -66,7 +65,16 @@ export const ResponsibilityPoints: FC<ResponsibilityPointsProps> = () => {
   const responsibilityPointList =
     data?.findResponsibilityPointsByCourse.responsibilityPointList.filter(
       (rp) => rp.markingPeriod === markingPeriodSelect,
-    )
+    ) ?? []
+  const rosterList = responsibilityPointList.map((rp) => ({
+    NAME: `${rp.student.lastName}, ${rp.student.firstName}`,
+    STUDENTID: rp.student.schoolId,
+    GRADE: rp.responsibilityPoints,
+    ABSENT: '',
+    EXEMPT: '',
+    INCOMPLETE: '',
+    MISSING: '',
+  }))
   const title = 'responsibility_points'
   const headers = [
     { label: 'NAME', key: 'NAME' },
@@ -82,7 +90,9 @@ export const ResponsibilityPoints: FC<ResponsibilityPointsProps> = () => {
       <div>Responsibility Points</div>
       <select
         value={markingPeriodSelect}
-        onChange={(e: any) => setMarkingPeriodSelect(e.target.value)}
+        onChange={(e) =>
+          setMarkingPeriodSelect(e.target.value as MarkingPeriodEnum | '')
+        }
       >
         <option value={''}>Select</option>
         {markingPeriodEnum.map((mp: MarkingPeriodEnum) => (
@@ -95,35 +105,37 @@ export const ResponsibilityPoints: FC<ResponsibilityPointsProps> = () => {
         <CSVLink
           data={rosterList}
           headers={headers}
-          filename={title + '_' + courseName.name}
+          filename={`${title}_${courseName.name}_${markingPeriodSelect}`}
           target="_blank"
           style={{
             marginRight: '2%',
+            backgroundColor: 'var(--red)',
+            color: 'var(--white)',
+            fontSize: '140%',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
             textDecoration: 'none',
-            color: 'var(--blue)',
           }}
         >
           Download
         </CSVLink>
       ) : (
-        <div
+        <button
+          type="button"
           onClick={() => setCsvToggle(true)}
           style={{
-            marginRight: '2%',
-            textDecoration: 'none',
-            color: 'var(--blue)',
-            cursor: 'pointer',
+            backgroundColor: 'var(--blue)',
+            color: 'var(--white)',
+            fontSize: '130%',
           }}
         >
-          Load CSV
-        </div>
+          Load Import Grade Document
+        </button>
       )}
-      {responsibilityPointList?.map((student) => (
+      {responsibilityPointList.map((student) => (
         <Fragment key={student.student._id}>
-          <ResponsibilityPointRows
-            student={student}
-            setRosterList={setRosterList}
-          />
+          <ResponsibilityPointRows student={student} />
         </Fragment>
       ))}
     </>

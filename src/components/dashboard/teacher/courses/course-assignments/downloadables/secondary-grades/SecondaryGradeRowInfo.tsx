@@ -1,105 +1,47 @@
-import React, { Dispatch, SetStateAction, useEffect, useState } from 'react'
-import { findStudentsByCourseForSecondaryGradeFinder_findStudentsByCourse_students } from '../../../../../../../schemaTypes'
-import { AssignmentTypeProps } from './SecondaryGrades'
+import React, { Dispatch, SetStateAction, useEffect } from 'react'
+import {
+  findStudentsByCourseForSecondaryGradeFinder_findStudentsByCourse_students,
+  MarkingPeriodEnum,
+} from '../../../../../../../schemaTypes'
+import { AssignmentRoster } from './SecondaryGrades'
 
 export type SecondaryGradeRowInfoProps = {
   student: findStudentsByCourseForSecondaryGradeFinder_findStudentsByCourse_students
+  markingPeriodSelect: MarkingPeriodEnum | ''
   secondaryGradeScore: number
-  setAssignmentList: Dispatch<SetStateAction<AssignmentTypeProps[]>>
-  createCSVToggle: boolean
-  assignmentList: AssignmentTypeProps[]
-  classSize: number
+  setAssignmentList: Dispatch<SetStateAction<AssignmentRoster>>
 }
 
 export const SecondaryGradeRowInfo = ({
   student,
+  markingPeriodSelect,
   secondaryGradeScore,
   setAssignmentList,
-  createCSVToggle,
-  assignmentList,
-  classSize,
 }: SecondaryGradeRowInfoProps) => {
-  const [assignmentValues, setAssignmentValues] = useState({
-    NAME: student.lastName + ', ' + student.firstName,
-    STUDENTID: student.schoolId,
-    GRADE: isNaN(secondaryGradeScore) ? '' : secondaryGradeScore,
-    ABSENT: '',
-    EXEMPT: secondaryGradeScore === 0 ? '' : secondaryGradeScore ? '' : 'Y',
-    INCOMPLETE: '',
-    MISSING: '',
-  })
-
   useEffect(() => {
-    // setAssignmentValues({
-    //   NAME: student.lastName + ', ' + student.firstName,
-    //   STUDENTID: student.schoolId,
-    //   GRADE: isNaN(secondaryGradeScore) ? '' : secondaryGradeScore,
-    //   ABSENT: '',
-    //   EXEMPT: secondaryGradeScore === 0 ? '' : secondaryGradeScore ? '' : 'Y',
-    //   INCOMPLETE: '',
-    //   MISSING: '',
-    // })
-    if (student.schoolId !== null) {
-      // const studentToFindIndex = assignmentList.findIndex(
-      //   (assignment) => assignment.STUDENTID === student.schoolId
-      // )
-      // console.log(studentToFindIndex, student.firstName)
-      // if (studentToFindIndex > -1) {
-      // Object.assign([], setAssignmentList, {
-      //   [studentToFindIndex]: {
-      //     NAME: student.lastName + ', ' + student.firstName,
-      //     STUDENTID: student.schoolId,
-      //     GRADE: isNaN(secondaryGradeScore) ? '' : secondaryGradeScore,
-      //     ABSENT: '',
-      //     EXEMPT:
-      //       secondaryGradeScore === 0 ? '' : secondaryGradeScore ? '' : 'Y',
-      //     INCOMPLETE: '',
-      //     MISSING: '',
-      //   },
-      // })
-      // replaceAt(assignmentList, studentToFindIndex, {
-      //   NAME: student.lastName + ', ' + student.firstName,
-      //   STUDENTID: student.schoolId,
-      //   GRADE: isNaN(secondaryGradeScore) ? '' : secondaryGradeScore,
-      //   ABSENT: '',
-      //   EXEMPT:
-      //     secondaryGradeScore === 0 ? '' : secondaryGradeScore ? '' : 'Y',
-      //   INCOMPLETE: '',
-      //   MISSING: '',
-      // // })
-      // setAssignmentList((list) => [
-      //   ...list.slice(0, studentToFindIndex),
-      //   ...list.slice(studentToFindIndex + 1),
-      // ])
-      // setAssignmentList([
-      //   ...assignmentList,
-      //   {
-      //     NAME: student.lastName + ', ' + student.firstName,
-      //     STUDENTID: student.schoolId,
-      //     GRADE: isNaN(secondaryGradeScore) ? '' : secondaryGradeScore,
-      //     ABSENT: '',
-      //     EXEMPT:
-      //       secondaryGradeScore === 0 ? '' : secondaryGradeScore ? '' : 'Y',
-      //     INCOMPLETE: '',
-      //     MISSING: '',
-      //   },
-      // ])
-      // } else
-      setAssignmentList((list) => [
-        ...list,
-        {
-          NAME: student.lastName + ', ' + student.firstName,
+    if (student.schoolId !== null && student._id !== null) {
+      setAssignmentList((rows) => ({
+        ...rows,
+        [student._id]: {
+          NAME: `${student.lastName}, ${student.firstName}`,
           STUDENTID: student.schoolId,
           GRADE: isNaN(secondaryGradeScore) ? '' : secondaryGradeScore,
           ABSENT: '',
-          EXEMPT:
-            secondaryGradeScore === 0 ? '' : secondaryGradeScore ? '' : 'Y',
+          EXEMPT: secondaryGradeScore === 0 ? '' : secondaryGradeScore ? '' : 'Y',
           INCOMPLETE: '',
           MISSING: '',
         },
-      ])
+      }))
     }
-  }, [secondaryGradeScore])
+  }, [
+    markingPeriodSelect,
+    secondaryGradeScore,
+    setAssignmentList,
+    student._id,
+    student.firstName,
+    student.lastName,
+    student.schoolId,
+  ])
 
   return (
     <>

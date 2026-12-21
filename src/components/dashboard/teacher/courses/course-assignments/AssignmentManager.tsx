@@ -47,12 +47,7 @@ export const assignmentManagerTabFlags: Record<
     enabled: true,
     event: { type: 'RESPONSIBILITY_POINTS' },
   },
-  essays: {
-    label: 'Essays',
-    stateName: 'essays',
-    enabled: true,
-    event: { type: 'ESSAYS' },
-  },
+
   articleReviews: {
     label: 'Article Reviews',
     stateName: 'articleReviews',
@@ -64,6 +59,12 @@ export const assignmentManagerTabFlags: Record<
     stateName: 'secondaryGrades',
     enabled: true,
     event: { type: 'SECONDARY_GRADES' },
+  },
+  essays: {
+    label: 'Essays',
+    stateName: 'essays',
+    enabled: true,
+    event: { type: 'ESSAYS' },
   },
 }
 

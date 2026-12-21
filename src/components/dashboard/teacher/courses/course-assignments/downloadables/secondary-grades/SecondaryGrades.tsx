@@ -1,19 +1,16 @@
 import { gql, useQuery } from '@apollo/client'
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { CSVLink } from 'react-csv'
 import { useParams } from 'react-router'
 import { useEnumContextProvider } from '../../../../../../../contexts/EnumContext'
 import { useMarkingPeriodContextProvider } from '../../../../../../../contexts/markingPeriod/MarkingPeriodContext'
 import { useUserContextProvider } from '../../../../../../../contexts/UserContext'
 import {
-  findAssignmentsByCourseId_findAssignmentsByCourseId_assignments,
-  findAssignmentsByCourseId_findAssignmentsByCourseId_assignments_hasOwner_hasAssignments,
   findStudentsByCourseForSecondaryGradeFinder,
   findStudentsByCourseForSecondaryGradeFinderVariables,
   MarkingPeriodEnum,
   me_me_Teacher,
 } from '../../../../../../../schemaTypes'
-import { MarkingPeriodSelectorSwitch } from '../../../../../../reusable-components/MarkingPeriodSelectorSwitch'
 import { useAssignmentManagerContextProvider } from '../../state-styles/AssignmentManagerContext'
 import { SecondaryGradeRows } from './SecondaryGradeRows'
 
@@ -32,9 +29,6 @@ export const FIND_STUDENTS_BY_COURSE_FOR_SECONDARY_GRADE_FINDER_QUERY = gql`
   }
 `
 
-export type SecondaryGradesProps = {
-  // assignments: findAssignmentsByCourseId_findAssignmentsByCourseId_assignments_hasOwner_hasAssignments[]
-}
 export type AssignmentTypeProps = {
   NAME: string
   STUDENTID: string | null
@@ -45,8 +39,10 @@ export type AssignmentTypeProps = {
   MISSING: string
 }
 
-export const SecondaryGrades = ({}: SecondaryGradesProps) => {
-  const [state, event] = useAssignmentManagerContextProvider()
+export type AssignmentRoster = Record<string, AssignmentTypeProps>
+
+export const SecondaryGrades = () => {
+  const [, event] = useAssignmentManagerContextProvider()
   const { course } = useParams()
 
   const { markingPeriodEnum } = useEnumContextProvider()
@@ -66,18 +62,14 @@ export const SecondaryGrades = ({}: SecondaryGradesProps) => {
     onError: (error) => console.error(error),
   })
 
-  const [assignmentList, setAssignmentList] = useState<AssignmentTypeProps[]>(
-    [],
-  )
-
   const [courseName] = me.teachesCourses.filter(
     (courseToFind) => courseToFind._id === course,
   )
 
   const [markingPeriodSelect, setMarkingPeriodSelect] = useState<
     MarkingPeriodEnum | ''
-  >('')
-  // const [rosterList, setRosterList] = useState<any[]>([])
+  >(markingPeriod.context.currentMarkingPeriod)
+  const [assignmentList, setAssignmentList] = useState<AssignmentRoster>({})
   const [createCSVToggle, setCreateCSVToggle] = useState(false)
   const headers = [
     { label: 'NAME', key: 'NAME' },
@@ -88,25 +80,32 @@ export const SecondaryGrades = ({}: SecondaryGradesProps) => {
     { label: 'INCOMPLETE', key: 'INCOMPLETE' },
     { label: 'MISSING', key: 'MISSING' },
   ]
-  // useEffect(() => {
-  //   setAssignmentList([])
-  // }, [markingPeriodSelect])
-
   if (loading) return <div>Loading </div>
+
+  const students = data?.findStudentsByCourse.students ?? []
+  const csvStudentIds = students
+    .filter((student) => student.schoolId !== null && student._id !== null)
+    .map((student) => student._id!)
+  const allGradesLoaded =
+    csvStudentIds.length > 0 &&
+    csvStudentIds.every((studentId) => assignmentList[studentId] !== undefined)
 
   return (
     <>
-      {/* <MarkingPeriodSelectorSwitch
-        selectedMarkingPeriod={markingPeriodSelect}
-        setSelectedMarkingPeriod={setMarkingPeriodSelect}
-      /> */}
-      <select onChange={(e: any) => setMarkingPeriodSelect(e.target.value)}>
-        <option value={''}>Select</option>
+      <select
+        value={markingPeriodSelect}
+        onChange={(e) => {
+          setMarkingPeriodSelect(e.target.value as MarkingPeriodEnum)
+          setAssignmentList({})
+        }}
+      >
         {markingPeriodEnum.map((mp: MarkingPeriodEnum) => (
-          <option key={mp}>{mp}</option>
+          <option key={mp} value={mp}>
+            {mp}
+          </option>
         ))}
       </select>
-      {assignmentList.length > 0 && (
+      {allGradesLoaded && (
         <>
           {!createCSVToggle ? (
             <div>
@@ -124,7 +123,7 @@ export const SecondaryGrades = ({}: SecondaryGradesProps) => {
           ) : (
             <div>
               <CSVLink
-                data={assignmentList}
+                data={Object.values(assignmentList)}
                 headers={headers}
                 filename={
                   courseName.name +
@@ -157,15 +156,12 @@ export const SecondaryGrades = ({}: SecondaryGradesProps) => {
       )}
       {markingPeriodSelect && (
         <div>
-          {data?.findStudentsByCourse.students.map((student) => (
+          {students.map((student) => (
             <SecondaryGradeRows
-              key={student._id!}
+              key={`${student._id!}_${markingPeriodSelect}`}
               student={student}
-              classSize={data.findStudentsByCourse.students.length}
               markingPeriodSelect={markingPeriodSelect}
               setAssignmentList={setAssignmentList}
-              assignmentList={assignmentList}
-              createCSVToggle={createCSVToggle}
             />
           ))}
         </div>
