@@ -15,6 +15,10 @@ import {
 
 export type LessonDetailsProps = {}
 
+type ClipboardWithWrite = Clipboard & {
+  write: (items: ClipboardItem[]) => Promise<void>
+}
+
 export const LessonDetails = ({}: LessonDetailsProps) => {
   const [state, event] = useLessonFinderContextProvider()
   const [copyStatus, setCopyStatus] = useState('')
@@ -145,7 +149,8 @@ export const LessonDetails = ({}: LessonDetailsProps) => {
 
   const copyLessonInfo = async () => {
     try {
-      await navigator.clipboard.write([
+      const clipboard = navigator.clipboard as ClipboardWithWrite
+      await clipboard.write([
         new ClipboardItem({
           'text/html': new Blob([lessonCopyHtml], { type: 'text/html' }),
           'text/plain': new Blob([lessonCopyText], { type: 'text/plain' }),
