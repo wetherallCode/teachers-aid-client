@@ -22,12 +22,13 @@ export const SecondaryGradeRowInfo = ({
     if (student.schoolId !== null && student._id !== null) {
       setAssignmentList((rows) => ({
         ...rows,
-        [student._id]: {
+        [student._id as string]: {
           NAME: `${student.lastName}, ${student.firstName}`,
           STUDENTID: student.schoolId,
           GRADE: isNaN(secondaryGradeScore) ? '' : secondaryGradeScore,
           ABSENT: '',
-          EXEMPT: secondaryGradeScore === 0 ? '' : secondaryGradeScore ? '' : 'Y',
+          EXEMPT:
+            secondaryGradeScore === 0 ? '' : secondaryGradeScore ? '' : 'Y',
           INCOMPLETE: '',
           MISSING: '',
         },
