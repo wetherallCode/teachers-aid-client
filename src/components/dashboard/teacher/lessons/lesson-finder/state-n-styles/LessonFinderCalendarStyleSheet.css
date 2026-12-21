@@ -53,3 +53,10 @@
 .react-calendar__month-view__days__day--neighboringMonth {
   color: var(--grey);
 }
+
+.react-calendar button.react-calendar__tile--now,
+.react-calendar
+  button.react-calendar__month-view__days__day--weekend.react-calendar__tile--now {
+  background-color: var(--grey);
+  color: var(--blue);
+}

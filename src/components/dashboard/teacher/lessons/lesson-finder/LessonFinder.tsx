@@ -31,12 +31,14 @@ const OptionsLink = styled(Link)`
   grid-template-rows: 1fr 1fr;
   border: 1px solid var(--blue);
   border-radius: 10px;
+  background-color: var(--blue);
   justify-items: center;
   align-items: center;
   text-decoration: none;
-  color: var(--blue);
+  color: var(--white);
   font-size: 3vh;
+  text-align: center;
   :hover {
-    box-shadow: 2px 2px 2px var(--blue);
+    box-shadow: 2px 2px 2px var(--white);
   }
 `
