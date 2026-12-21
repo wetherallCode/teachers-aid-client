@@ -232,10 +232,10 @@ export const CompletedEssay = ({}: CompletedEssayProps) => {
     me.hasAssignmentsLocked
 
   useEffect(() => {
-    if (classTime && !assignmentsAllowedInClass && state.matches('redoEssay')) {
+    if (classworkLocked && state.matches('redoEssay')) {
       navigate('/dashboard/assignments')
     }
-  }, [classTime, navigate, assignmentsAllowedInClass])
+  }, [classworkLocked, navigate, state])
 
   if (loading) return <div>Loading </div>
   console.log(classworkLocked)
@@ -277,26 +277,18 @@ export const CompletedEssay = ({}: CompletedEssayProps) => {
           <MultipleDraftView essay={data?.findEssayById.essay!} />
 
           <EssayRedoButtonContainer>
-            {state.matches('reviewEssay') && !classTime && (
+            {state.matches('reviewEssay') && (
               <CompletedEssayControlButton
+                disabled={classworkLocked}
                 onClick={() => {
-                  event({ type: 'NEXT' })
+                  if (!classworkLocked) {
+                    event({ type: 'NEXT' })
+                  }
                 }}
               >
-                Redo Essay
-              </CompletedEssayControlButton>
-            )}
-            {state.matches('reviewEssay') && !classworkLocked ? (
-              <CompletedEssayControlButton
-                onClick={() => {
-                  event({ type: 'NEXT' })
-                }}
-              >
-                Redo Essay
-              </CompletedEssayControlButton>
-            ) : (
-              <CompletedEssayControlButton>
-                You Can't Redo Essays During Class
+                {classworkLocked
+                  ? "You Can't Redo Essays During Class"
+                  : 'Redo Essay'}
               </CompletedEssayControlButton>
             )}
             {state.matches('redoEssay') && (
