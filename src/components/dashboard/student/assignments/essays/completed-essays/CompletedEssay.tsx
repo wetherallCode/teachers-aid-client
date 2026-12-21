@@ -279,7 +279,7 @@ export const CompletedEssay = ({}: CompletedEssayProps) => {
           <EssayRedoButtonContainer>
             {state.matches('reviewEssay') && (
               <CompletedEssayControlButton
-                disabled={classworkLocked}
+                // disabled={classworkLocked}
                 onClick={() => {
                   if (!classworkLocked) {
                     event({ type: 'NEXT' })
