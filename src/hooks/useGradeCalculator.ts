@@ -12,6 +12,7 @@ import {
 } from '../schemaTypes'
 import {
   primaryGradeCalculator,
+  parseAssignmentDueDateTime,
   secondaryGradeCalculator,
   supportiveGradeCalculator,
   totalGrade,
@@ -63,14 +64,14 @@ export const useGradeCalculator = ({
         assignment.markingPeriod === markingPeriod &&
         !assignment.exempt &&
         assignment.finalDraft?.returned &&
-        Date.parse(new Date().toLocaleString()) >
-          Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`)) ||
+        Date.now() >
+          parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime)) ||
       (assignment.__typename === 'Essay' &&
         !assignment.exempt &&
         !assignment.finalDraft &&
         assignment.markingPeriod === markingPeriod &&
-        Date.parse(new Date().toLocaleString()) >
-          Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`)),
+        Date.now() >
+          parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime)),
   )!
 
   // const applicableArticleReviews =
@@ -84,8 +85,8 @@ export const useGradeCalculator = ({
       assignment.gradeType === GradeTypeEnum.SECONDARY &&
       assignment.markingPeriod === markingPeriod &&
       !assignment.exempt &&
-      Date.parse(new Date().toLocaleString()) >
-        Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`),
+      Date.now() >
+        parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime),
   )
 
   const applicableCurrentMarkingPeriodResponsiblityPoints =
@@ -111,8 +112,8 @@ export const useGradeCalculator = ({
               !assignment.exempt &&
               !assignment.finalDraft &&
               assignment.markingPeriod === markingPeriod &&
-              Date.parse(new Date().toLocaleString()) >
-                Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`)),
+              Date.now() >
+                parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime)),
         )
 
       const essayEarnedPoints = applicableEssays
@@ -130,8 +131,8 @@ export const useGradeCalculator = ({
             assignment.gradeType === GradeTypeEnum.SECONDARY &&
             assignment.markingPeriod === markingPeriod &&
             !assignment.exempt &&
-            Date.parse(new Date().toLocaleString()) >
-              Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`),
+            Date.now() >
+              parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime),
         )
       const secondaryGradesEarnedPoints = secondaryGradeAssignments
         ?.map((review) => review.score.earnedPoints)
@@ -205,8 +206,8 @@ export const useGradeCalculator = ({
             assignment.gradeType === GradeTypeEnum.SECONDARY &&
             assignment.markingPeriod === markingPeriod &&
             !assignment.exempt &&
-            Date.parse(new Date().toLocaleString()) >
-              Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`),
+            Date.now() >
+              parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime),
         )
 
       const secondaryGradesEarnedPoints = secondaryGradeAssignments
@@ -288,8 +289,8 @@ export const useGradeCalculator = ({
             assignment.gradeType === GradeTypeEnum.SECONDARY &&
             assignment.markingPeriod === markingPeriod &&
             !assignment.exempt &&
-            Date.parse(new Date().toLocaleString()) >
-              Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`),
+            Date.now() >
+              parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime),
         )
 
       const secondaryGradesEarnedPoints = secondaryGradeAssignments
@@ -341,8 +342,8 @@ export const useGradeCalculator = ({
               !assignment.exempt &&
               !assignment.finalDraft &&
               assignment.markingPeriod === markingPeriod &&
-              Date.parse(new Date().toLocaleString()) >
-                Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`)),
+              Date.now() >
+                parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime)),
         )
 
       const essayEarnedPoints = applicableEssays
@@ -404,8 +405,8 @@ export const useGradeCalculator = ({
           !assignment.exempt &&
           !assignment.finalDraft &&
           assignment.markingPeriod === markingPeriod &&
-          Date.parse(new Date().toLocaleString()) >
-            Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`)),
+          Date.now() >
+            parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime)),
     )
     // console.log(
     //   data?.findAssignmentByStudentId.assignments.filter(
@@ -421,8 +422,8 @@ export const useGradeCalculator = ({
           assignment.gradeType === GradeTypeEnum.SECONDARY &&
           assignment.markingPeriod === markingPeriod &&
           !assignment.exempt &&
-          Date.parse(new Date().toLocaleString()) >
-            Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`),
+          Date.now() >
+            parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime),
       )
     // .filter((a) => a.__typename !== 'TextAnalysis')
 

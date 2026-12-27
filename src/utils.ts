@@ -173,10 +173,6 @@ export const timeConverter = (time: string) => {
   return time
 }
 
-export const timeFinder = (time: string) => {
-  return `${new Date().toLocaleDateString()}, ${time}`
-}
-
 export const timeToMinutes = (time: string) => {
   const [timePart, period] = time.split(' ')
   const [hours, minutes, seconds] = timePart.split(':').map(Number)
@@ -193,13 +189,104 @@ export const timeToMinutes = (time: string) => {
   return hour * 3600 + minutes * 60 + seconds
 }
 
-export const time = new Date().toLocaleString()
-export const militaryTime = new Date().toLocaleTimeString('en-US', {
-  hour12: false,
-})
+export const isWithinTimeRange = (
+  dateTime: Date,
+  startTime: string,
+  endTime: string,
+) => {
+  const currentTime =
+    dateTime.getHours() * 3600 +
+    dateTime.getMinutes() * 60 +
+    dateTime.getSeconds()
+
+  return (
+    currentTime > timeToMinutes(startTime) &&
+    currentTime < timeToMinutes(endTime)
+  )
+}
+
+export const parseAssignmentDueDateTime = (
+  dueDate: string,
+  dueTime: string,
+) => {
+  const dateParts = dueDate.match(/\d+/g)
+  if (!dateParts || dateParts.length < 3) return Number.NaN
+
+  const dateValues = dateParts.slice(0, 3)
+  const yearPosition = dateValues.findIndex((part) => part.length === 4)
+  let year: number
+  let month: number
+  let day: number
+
+  if (yearPosition === 0) {
+    year = Number(dateValues[0])
+    month = Number(dateValues[1])
+    day = Number(dateValues[2])
+  } else if (yearPosition === 2) {
+    const first = Number(dateValues[0])
+    const second = Number(dateValues[1])
+
+    if (dateParts.length > 3 && first <= 12 && second <= 12) {
+      const localeDateOrder = new Intl.DateTimeFormat()
+        .formatToParts(new Date(2006, 10, 22))
+        .filter((part) =>
+          ['day', 'month', 'year'].includes(part.type),
+        )
+        .map((part) => part.type)
+      const localeYearPosition = localeDateOrder.indexOf('year')
+      const localeMonthPosition = localeDateOrder.indexOf('month')
+      const localeDayPosition = localeDateOrder.indexOf('day')
+
+      if (
+        localeYearPosition < 0 ||
+        localeMonthPosition < 0 ||
+        localeDayPosition < 0
+      ) {
+        return Number.NaN
+      }
+
+      year = Number(dateValues[localeYearPosition])
+      month = Number(dateValues[localeMonthPosition])
+      day = Number(dateValues[localeDayPosition])
+    } else if (first > 12) {
+      day = first
+      month = second
+      year = Number(dateValues[2])
+    } else {
+      month = first
+      day = second
+      year = Number(dateValues[2])
+    }
+  } else {
+    return Number.NaN
+  }
+
+  const timeInSeconds = timeToMinutes(dueTime)
+  if (
+    !Number.isFinite(timeInSeconds) ||
+    timeInSeconds < 0 ||
+    timeInSeconds >= 24 * 60 * 60
+  ) {
+    return Number.NaN
+  }
+
+  const hour = Math.floor(timeInSeconds / 3600)
+  const minute = Math.floor((timeInSeconds % 3600) / 60)
+  const second = timeInSeconds % 60
+  const dateTime = new Date(year, month - 1, day, hour, minute, second)
+
+  if (
+    dateTime.getFullYear() !== year ||
+    dateTime.getMonth() !== month - 1 ||
+    dateTime.getDate() !== day
+  ) {
+    return Number.NaN
+  }
+
+  return dateTime.getTime()
+}
+
 export const date = new Date().toLocaleDateString()
-export const noon = `${new Date().toLocaleDateString()}, 12:00:00 PM`
-export const evening = `${new Date().toLocaleDateString()}, 5:00:00 PM`
 
 export const dueTimeDisplay = (time: string) =>
   time.substring(0, 1) === '0'

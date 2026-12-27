@@ -13,7 +13,7 @@ import {
   me_me_Teacher,
   SchoolDayLengthEnum,
 } from '../../schemaTypes'
-import { date, timeFinder } from '../../utils'
+import { date, isWithinTimeRange } from '../../utils'
 import { FIND_CURRENT_SCHOOL_DAY_QUERY } from '../dashboard/school-day/SchoolDay'
 
 import { FIND_LESSON_QUERY } from './LessonMainMenu'
@@ -52,45 +52,31 @@ export const TodaysLessonPlan = ({
     me.__typename === 'Teacher'
       ? me.teachesCourses.filter(
           (course) =>
-            Date.parse(dateTime.toLocaleDateString('en-US')) >
-              Date.parse(
-                timeFinder(
-                  schoolDayLength === SchoolDayLengthEnum.HALF
-                    ? course.hasCourseInfo?.halfDayStartsAt!
-                    : course.hasCourseInfo?.startsAt!,
-                ),
-              ) &&
-            Date.parse(dateTime.toLocaleDateString('en-US')) <
-              Date.parse(
-                timeFinder(
-                  schoolDayLength === SchoolDayLengthEnum.HALF
-                    ? course.hasCourseInfo?.halfDayEndsAt!
-                    : course.hasCourseInfo?.endsAt!,
-                ),
-              ) &&
+            isWithinTimeRange(
+              dateTime,
+              schoolDayLength === SchoolDayLengthEnum.HALF
+                ? course.hasCourseInfo?.halfDayStartsAt!
+                : course.hasCourseInfo?.startsAt!,
+              schoolDayLength === SchoolDayLengthEnum.HALF
+                ? course.hasCourseInfo?.halfDayEndsAt!
+                : course.hasCourseInfo?.endsAt!,
+            ) &&
             course.hasCourseInfo?.schoolDayType === schoolDayType,
         )
       : me.inCourses.filter(
           (course) =>
-            Date.parse(dateTime.toLocaleDateString('en-US')) >
-              Date.parse(
-                timeFinder(
-                  schoolDayLength === SchoolDayLengthEnum.HALF
-                    ? course.hasCourseInfo?.halfDayStartsAt!
-                    : schoolDayLength ===
-                        SchoolDayLengthEnum.NINETY_MINUTE_DELAY
-                      ? course.hasCourseInfo.ninetyMinuteDelayStartsAt!
-                      : course.hasCourseInfo?.startsAt!,
-                ),
-              ) &&
-            Date.parse(dateTime.toLocaleDateString('en-US')) <
-              Date.parse(
-                timeFinder(
-                  schoolDayLength === SchoolDayLengthEnum.HALF
-                    ? course.hasCourseInfo?.halfDayEndsAt!
-                    : course.hasCourseInfo?.endsAt!,
-                ),
-              ),
+            isWithinTimeRange(
+              dateTime,
+              schoolDayLength === SchoolDayLengthEnum.HALF
+                ? course.hasCourseInfo?.halfDayStartsAt!
+                : schoolDayLength ===
+                    SchoolDayLengthEnum.NINETY_MINUTE_DELAY
+                  ? course.hasCourseInfo.ninetyMinuteDelayStartsAt!
+                  : course.hasCourseInfo?.startsAt!,
+              schoolDayLength === SchoolDayLengthEnum.HALF
+                ? course.hasCourseInfo?.halfDayEndsAt!
+                : course.hasCourseInfo?.endsAt!,
+            ),
         )
 
   const [loadLesson, { loading, data, startPolling, stopPolling }] =

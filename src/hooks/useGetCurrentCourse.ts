@@ -13,7 +13,7 @@ import {
   me_me_Student,
   me_me_Teacher,
 } from '../schemaTypes'
-import { date, timeFinder } from '../utils'
+import { date, isWithinTimeRange } from '../utils'
 import { useTime } from './useTime'
 
 export const useGetCurrentCourse = () => {
@@ -41,42 +41,28 @@ export const useGetCurrentCourse = () => {
     me.__typename === 'Teacher'
       ? me.teachesCourses.filter(
           (course) =>
-            Date.parse(dateTime.toLocaleString('en-US')) >
-              Date.parse(
-                timeFinder(
-                  schoolDayLength === SchoolDayLengthEnum.HALF
-                    ? course.hasCourseInfo?.halfDayStartsAt!
-                    : course.hasCourseInfo?.startsAt!,
-                ),
-              ) &&
-            Date.parse(dateTime.toLocaleString('en-US')) <
-              Date.parse(
-                timeFinder(
-                  schoolDayLength === SchoolDayLengthEnum.HALF
-                    ? course.hasCourseInfo?.halfDayEndsAt!
-                    : course.hasCourseInfo?.endsAt!,
-                ),
-              ) &&
+            isWithinTimeRange(
+              dateTime,
+              schoolDayLength === SchoolDayLengthEnum.HALF
+                ? course.hasCourseInfo?.halfDayStartsAt!
+                : course.hasCourseInfo?.startsAt!,
+              schoolDayLength === SchoolDayLengthEnum.HALF
+                ? course.hasCourseInfo?.halfDayEndsAt!
+                : course.hasCourseInfo?.endsAt!,
+            ) &&
             course.hasCourseInfo?.schoolDayType === schoolDayType,
         )
       : me.inCourses.filter(
           (course) =>
-            Date.parse(dateTime.toLocaleString('en-US')) >
-              Date.parse(
-                timeFinder(
-                  schoolDayLength === SchoolDayLengthEnum.HALF
-                    ? course.hasCourseInfo?.halfDayStartsAt!
-                    : course.hasCourseInfo?.startsAt!,
-                ),
-              ) &&
-            Date.parse(dateTime.toLocaleString('en-US')) <
-              Date.parse(
-                timeFinder(
-                  schoolDayLength === SchoolDayLengthEnum.HALF
-                    ? course.hasCourseInfo?.halfDayEndsAt!
-                    : course.hasCourseInfo?.endsAt!,
-                ),
-              ),
+            isWithinTimeRange(
+              dateTime,
+              schoolDayLength === SchoolDayLengthEnum.HALF
+                ? course.hasCourseInfo?.halfDayStartsAt!
+                : course.hasCourseInfo?.startsAt!,
+              schoolDayLength === SchoolDayLengthEnum.HALF
+                ? course.hasCourseInfo?.halfDayEndsAt!
+                : course.hasCourseInfo?.endsAt!,
+            ),
         )
   if (courseToLoad) {
     return courseToLoad

@@ -1,16 +1,17 @@
 import React, { FC } from 'react'
-import { noon, evening, time, militaryTime } from '../../utils'
 
 export type GreetingsProps = {
   phrase: string
 }
 
 export const Greetings = ({ phrase }: GreetingsProps) => {
+  const currentHour = new Date().getHours()
+
   return (
     <>
-      {Date.parse(time) < Date.parse(noon)
+      {currentHour < 12
         ? 'Good Morning'
-        : Date.parse(time) > Date.parse(evening)
+        : currentHour >= 17
           ? 'Good Evening'
           : 'Good Afternoon'}
       {' ' + phrase}

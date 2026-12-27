@@ -7,6 +7,7 @@ import {
   GradeTypeEnum,
   MarkingPeriodEnum,
 } from '../schemaTypes'
+import { parseAssignmentDueDateTime } from '../utils'
 
 export type useCalculateGradesProps = {
   studentId: string
@@ -116,14 +117,14 @@ export const useCalculateGrades = ({
       (assignment.__typename === 'Essay' &&
         !assignment.exempt &&
         assignment.finalDraft?.returned &&
-        Date.parse(new Date().toLocaleString()) >
-          Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`)) ||
+        Date.now() >
+          parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime)) ||
       (assignment.__typename === 'Essay' &&
         !assignment.exempt &&
         !assignment.finalDraft &&
         assignment.markingPeriod === markingPeriod &&
-        Date.parse(new Date().toLocaleString()) >
-          Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`)),
+        Date.now() >
+          parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime)),
   )!
 
   const allSecondaryGrades =
@@ -132,8 +133,8 @@ export const useCalculateGrades = ({
         assignment.gradeType === GradeTypeEnum.SECONDARY &&
         assignment.markingPeriod === markingPeriod &&
         !assignment.exempt &&
-        Date.parse(new Date().toLocaleString()) >
-          Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`),
+        Date.now() >
+          parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime),
     )!
   // console.log(allSecondaryGrades.map((a) => a.__typename === 'TextAnalysis'))
 
