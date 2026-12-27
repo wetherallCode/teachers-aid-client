@@ -18,7 +18,7 @@ export const Grades = ({ me }: GradesProps) => {
   const { grade, loading } = useGradeCalculator({
     studentId: me._id!,
     markingPeriod: currentMarkingPeriod,
-    polling: false,
+    polling: true,
     pollInterval: 1000,
   })
 
