@@ -9,6 +9,8 @@ export const EssaysToGradeContainer = styled(Standard8x12Container)``
 
 export const EssayGraderContainer = styled(Standard8x12Container)`
   height: 95vh;
+  min-height: 0;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
 `
 
 export const EssayScreen = styled(Standard8x12Container)`
@@ -123,12 +125,17 @@ export const GradingToolContainer = styled(Standard8x12Container)`
   grid-column: -1/-4;
   background-color: var(--grey);
   border-left: 3px solid var(--white);
+  min-height: 0;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
 `
 export const RubricContainer = styled(Standard8x12Container)`
   grid-row: 1/6;
   grid-column: 1/-1;
+  position: relative;
   border-left: 1px solid var(--blue);
   border-right: 1px solid var(--blue);
+  min-height: 0;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
 `
 export const RubricTypeTitle = styled.div`
   grid-row: 1/2;
@@ -151,12 +158,15 @@ export const RubricSectionEnumContainer = styled.div`
 `
 
 export const RubricCheckBoxContainer = styled.div`
-  grid-row: 3/-1;
-  grid-column: 1/-1;
+  position: absolute;
+  top: 25%;
+  right: 0;
+  bottom: 0;
+  left: 0;
   font-size: 2vh;
   display: grid;
-  height: 50vh;
-  overflow: scroll;
+  min-height: 0;
+  overflow-y: auto;
   align-items: center;
   justify-items: start;
 `
@@ -175,6 +185,7 @@ export const AdditionalCommentsContainer = styled.div`
   grid-column: 1/-1;
   display: grid;
   height: 100%;
+  min-height: 0;
   overflow: scroll;
   grid-template-rows: 1fr 1fr 5fr;
   border-top: 1px solid var(--blue);
