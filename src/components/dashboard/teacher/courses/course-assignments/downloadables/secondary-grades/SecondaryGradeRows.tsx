@@ -7,6 +7,7 @@ import {
   findStudentsByCourseForSecondaryGradeFinder_findStudentsByCourse_students,
   MarkingPeriodEnum,
 } from '../../../../../../../schemaTypes'
+import { parseAssignmentDueDateTime } from '../../../../../../../utils'
 import { SecondaryGradeRowInfo } from './SecondaryGradeRowInfo'
 import { AssignmentRoster } from './SecondaryGrades'
 
@@ -59,8 +60,8 @@ export const SecondaryGradeRows = ({
     // .filter((a) => a.__typename !== 'TextAnalysis')
     .filter(
       (grade) =>
-        Date.parse(new Date().toLocaleString()) >
-        Date.parse(grade.dueDate + ', ' + grade.dueTime),
+        Date.now() >
+        parseAssignmentDueDateTime(grade.dueDate, grade.dueTime),
     )
     .filter((a) => !a.exempt)
     .filter((a) => a.markingPeriod === markingPeriodSelect)!

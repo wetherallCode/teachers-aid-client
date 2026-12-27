@@ -1,4 +1,5 @@
 import { findAllMarkingPeriodGrades_findAllMarkingPeriodGrades_assignments } from '../../../../../schemaTypes'
+import { parseAssignmentDueDateTime } from '../../../../../utils'
 
 export type EssayAverageProps = {
   essays: findAllMarkingPeriodGrades_findAllMarkingPeriodGrades_assignments[]
@@ -17,8 +18,8 @@ export const EssayAverage = ({ essays }: EssayAverageProps) => {
         !assignment.exempt &&
         !assignment.finalDraft &&
         // assignment.markingPeriod === markingPeriod &&
-        Date.parse(new Date().toLocaleString()) >
-          Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`)),
+        Date.now() >
+          parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime)),
   )
 
   if (essayList.length > 0) {

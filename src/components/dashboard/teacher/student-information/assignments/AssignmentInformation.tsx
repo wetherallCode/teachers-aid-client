@@ -16,6 +16,7 @@ import {
   undoHomeworkPass,
 } from '../../../../../schemaTypes'
 import { SGOInfo } from '../sgo-info/SGOInfo'
+import { parseAssignmentDueDateTime } from '../../../../../utils'
 import { CompletedEssayViewer } from '../../../student/assignments/essays/completed-essays/CompletedEssayViewer'
 import { useStudentInformationContextProvider } from '../state-n-styles/StudentInformationContext'
 import {
@@ -192,8 +193,8 @@ export const AssignmentInformation = ({
         !assignment.exempt &&
         !assignment.finalDraft &&
         assignment.assigned &&
-        Date.parse(new Date().toLocaleString()) >
-          Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`)),
+        Date.now() >
+          parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime)),
   )
 
   const allEssaysEarnedPointTotal =
@@ -335,8 +336,8 @@ export const AssignmentInformation = ({
                       <div>Exempt</div>
                     ) : !essay.assigned ? (
                       <div>Unassigned</div>
-                    ) : Date.parse(new Date().toLocaleString()) <
-                      Date.parse(`${essay.dueDate}, ${essay.dueTime}`) ? (
+                    ) : Date.now() <
+                      parseAssignmentDueDateTime(essay.dueDate, essay.dueTime) ? (
                       <div>Due on {essay.dueDate}</div>
                     ) : (
                       <div>Missing</div>
@@ -506,8 +507,8 @@ export const AssignmentInformation = ({
                   <div>Exempt</div>
                 ) : !guide.assigned ? (
                   <div>Unassigned</div>
-                ) : Date.parse(new Date().toLocaleString()) <
-                  Date.parse(`${guide.dueDate}, ${guide.dueTime}`) ? (
+                ) : Date.now() <
+                  parseAssignmentDueDateTime(guide.dueDate, guide.dueTime) ? (
                   <div>Due on {guide.dueDate}</div>
                 ) : (
                   <div>Missing</div>

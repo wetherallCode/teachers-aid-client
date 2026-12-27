@@ -1,4 +1,5 @@
 import { findAllMarkingPeriodGrades_findAllMarkingPeriodGrades_assignments } from '../../../../../schemaTypes'
+import { parseAssignmentDueDateTime } from '../../../../../utils'
 
 export type QuizAverageProps = {
   quizzes: findAllMarkingPeriodGrades_findAllMarkingPeriodGrades_assignments[]
@@ -8,8 +9,8 @@ export const QuizAverage = ({ quizzes }: QuizAverageProps) => {
   const quizList = quizzes.filter(
     (assignment) =>
       !assignment.exempt &&
-      Date.parse(new Date().toLocaleString()) >
-        Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`),
+      Date.now() >
+        parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime),
   )
 
   if (quizList.length > 0) {

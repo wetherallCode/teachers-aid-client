@@ -89,7 +89,8 @@ export const Lesson = ({ date }: LessonProps) => {
     date.date.toString().substr(0, 3) === 'Sat' ||
     date.date.toString().substr(0, 3) === 'Sun'
 
-  const dateValue = Date.parse(new Date(date.date).toLocaleDateString())
+  const dateValue = new Date(date.date)
+  dateValue.setHours(0, 0, 0, 0)
 
   loading && <div>loading</div>
   return (
@@ -124,7 +125,7 @@ export const Lesson = ({ date }: LessonProps) => {
             display: 'grid',
             alignItems: 'center',
           }}
-          to={`lesson-planner/${dateValue}`}
+          to={`lesson-planner/${dateValue.getTime()}`}
         >
           Create Lesson
         </Link>
@@ -135,7 +136,7 @@ export const Lesson = ({ date }: LessonProps) => {
             display: 'grid',
             alignItems: 'center',
           }}
-          to={`create-quiz/${dateValue}`}
+          to={`create-quiz/${dateValue.getTime()}`}
         >
           Create Quiz
         </Link> */}

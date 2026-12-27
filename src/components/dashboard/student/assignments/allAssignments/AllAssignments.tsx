@@ -17,7 +17,11 @@ import {
 } from '../state-n-styles/assignmentsStyles'
 import { useStudentAssignmentContextProvider } from '../state-n-styles/StudentAssignmentContext'
 import { useState } from 'react'
-import { phraseCapitalizer, underscoreEliminator } from '../../../../../utils'
+import {
+  parseAssignmentDueDateTime,
+  phraseCapitalizer,
+  underscoreEliminator,
+} from '../../../../../utils'
 
 export type AllAssignmentsProps = {}
 
@@ -47,24 +51,24 @@ export const AllAssignments = ({}: AllAssignmentsProps) => {
   const essays = assignments.filter(
     (assignment) =>
       (assignment.__typename === 'Essay' &&
-        Date.parse(new Date().toLocaleString()) >
-          Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`) &&
+        Date.now() >
+          parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime) &&
         !assignment.exempt) ||
       (assignment.__typename === 'Essay' && assignment.finalDraft?.returned),
   )
   const readingGuides = assignments.filter(
     (assignment) =>
       assignment.__typename === 'ReadingGuide' &&
-      Date.parse(new Date().toLocaleString()) >
-        Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`) &&
+      Date.now() >
+        parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime) &&
       !assignment.exempt,
   )
 
   const textAnalysis = assignments.filter(
     (assignment) =>
       assignment.__typename === 'TextAnalysis' &&
-      Date.parse(new Date().toLocaleString()) >
-        Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`) &&
+      Date.now() >
+        parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime) &&
       !assignment.exempt,
   )
 

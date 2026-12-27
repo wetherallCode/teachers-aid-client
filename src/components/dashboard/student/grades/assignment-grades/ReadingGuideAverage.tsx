@@ -1,4 +1,5 @@
 import { findAllMarkingPeriodGrades_findAllMarkingPeriodGrades_assignments } from '../../../../../schemaTypes'
+import { parseAssignmentDueDateTime } from '../../../../../utils'
 
 export type ReadingGuideAverageProps = {
   readingGuides: findAllMarkingPeriodGrades_findAllMarkingPeriodGrades_assignments[]
@@ -10,8 +11,8 @@ export const ReadingGuideAverage = ({
   const readingGuideList = readingGuides.filter(
     (assignment) =>
       !assignment.exempt &&
-      Date.parse(new Date().toLocaleString()) >
-        Date.parse(`${assignment.dueDate}, ${assignment.dueTime}`),
+      Date.now() >
+        parseAssignmentDueDateTime(assignment.dueDate, assignment.dueTime),
   )
   if (readingGuideList.length > 0) {
     const earnedPoints = readingGuideList
