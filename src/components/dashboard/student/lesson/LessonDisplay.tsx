@@ -1,26 +1,18 @@
 import { gql, useQuery } from '@apollo/client'
 import React, { Dispatch, SetStateAction, useEffect } from 'react'
-import { useTime } from '../../../../hooks/useTime'
 import {
-  findCurrentSchoolDay,
-  findCurrentSchoolDayVariables,
   findSchoolDayAndLesson,
   findSchoolDayAndLessonVariables,
-  me_me,
   me_me_Student,
-  SchoolDayLengthEnum,
 } from '../../../../schemaTypes'
-import { date, timeFinder } from '../../../../utils'
 import {
   OptionTitle,
-  StudentHomeScreenOptions,
   StudentOptionsLinkButton,
   StudentHomeScreenOptionsNonLink,
   StyledLink,
 } from '../../../home/homeStyles'
 import { DailyAgendaContextProvider } from '../../../lesson/state-n-styles/DailyAgendaContext'
 import { TodaysLessonPlan } from '../../../lesson/TodaysLessonPlan'
-import { FIND_CURRENT_SCHOOL_DAY_QUERY } from '../../school-day/SchoolDay'
 
 export type LessonDisplayProps = {
   hasLessonNow: boolean
@@ -53,51 +45,14 @@ export const LessonDisplay = ({
       },
     },
     pollInterval: 1000,
-    onCompleted: (data) => {},
     onError: (error) => console.error(error),
   })
-  console.log(data)
+
   useEffect(() => {
     data?.findSchoolDayAndLesson.lessonToday
       ? setHasLessonNow(true)
       : setHasLessonNow(false)
-  }, [data])
-
-  // const { dateTime } = useTime()
-
-  // const { data: schoolDayData } = useQuery<
-  //   findCurrentSchoolDay,
-  //   findCurrentSchoolDayVariables
-  // >(FIND_CURRENT_SCHOOL_DAY_QUERY, {
-  //   variables: {
-  //     input: { date: date },
-  //   },
-  //   pollInterval: 1000,
-  //   onCompleted: (data) => console.log(data),
-  //   onError: (error) => console.error(error),
-  // })
-  // const schoolDayLength =
-  //   schoolDayData?.findSchoolDayByDate.schoolDay?.schoolDayLength!
-
-  // const [courseToLoad] = me.inCourses.filter(
-  //   (course) =>
-  //     Date.parse(dateTime) >
-  //       Date.parse(
-  //         timeFinder(
-  //           schoolDayLength === SchoolDayLengthEnum.HALF
-  //             ? course.hasCourseInfo?.halfDayStartsAt!
-  //             : course.hasCourseInfo?.startsAt!
-  //         )
-  //       ) &&
-  //     Date.parse(dateTime) <
-  //       Date.parse(
-  //         timeFinder(
-  //           schoolDayLength === SchoolDayLengthEnum.HALF
-  //             ? course.hasCourseInfo?.halfDayEndsAt!
-  //             : course.hasCourseInfo?.endsAt!
-  //         )
-  //       )
-  // )
+  }, [data, setHasLessonNow])
 
   return (
     <StudentHomeScreenOptionsNonLink
@@ -118,7 +73,7 @@ export const LessonDisplay = ({
           {loading ? (
             <div>Loading...</div>
           ) : (
-            <StyledLink to="/lesson-home">
+            <StyledLink to={`/${lessonLink}`}>
               <StudentOptionsLinkButton>Go</StudentOptionsLinkButton>
             </StyledLink>
           )}
